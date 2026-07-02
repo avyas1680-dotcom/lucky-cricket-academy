@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lucky Cricket Academy — Jaipur</title>
+<meta name="description" content="Lucky Cricket Academy, Jaipur — professional cricket coaching for kids aged 5 to 16. Admissions open. Book a free trial net session.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink-city:#9c2a3e;
+    --pink-city-deep:#6f1c2c;
+    --pitch-green:#1e4a30;
+    --pitch-green-deep:#123320;
+    --gold:#dfa53f;
+    --gold-soft:#f0cf8f;
+    --stone:#f2e6cf;
+    --stone-deep:#e7d6ae;
+    --ink:#211712;
+    --ball-red:#b8262c;
+    --paper:#fbf5e8;
+    --line: rgba(33,23,18,0.14);
+    --shadow: 0 14px 40px rgba(33,23,18,0.16);
+    --radius: 4px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Space Grotesk', sans-serif;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    line-height:1.05;
+    letter-spacing:-0.01em;
+  }
+  .mono{ font-family:'JetBrains Mono', monospace; letter-spacing:0.02em; }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 28px; }
+  section{ position:relative; }
+
+  /* ---------- scalloped arch divider (signature Jaipur motif) ---------- */
+  .arch-divider{
+    width:100%;
+    height:34px;
+    display:block;
+  }
+  .arch-divider svg{ width:100%; height:100%; display:block; }
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{ opacity:0; transform:translateY(26px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* ================= NAV ================= */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(251,245,232,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    max-width:1180px; margin:0 auto; padding:16px 28px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .brand{ display:flex; align-items:center; gap:12px; }
+  .brand-mark{
+    width:42px; height:42px; border-radius:50%;
+    background:conic-gradient(from 210deg, var(--pink-city), var(--gold) 35%, var(--pitch-green) 70%, var(--pink-city));
+    display:flex; align-items:center; justify-content:center;
+    box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 4px var(--ink);
+  }
+  .brand-mark span{ font-family:'Fraunces',serif; font-weight:900; color:var(--paper); font-size:16px; }
+  .brand-text{ display:flex; flex-direction:column; line-height:1.1; }
+  .brand-text b{ font-family:'Fraunces',serif; font-size:19px; font-weight:700; }
+  .brand-text small{ font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--pink-city); font-weight:600; }
+
+  nav.links{ display:flex; gap:30px; align-items:center; }
+  nav.links a{
+    font-size:14px; font-weight:600; letter-spacing:0.02em; color:var(--ink);
+    position:relative; padding:4px 0;
+  }
+  nav.links a::after{
+    content:''; position:absolute; left:0; bottom:-2px; width:0; height:2px; background:var(--ball-red);
+    transition:width .25s ease;
+  }
+  nav.links a:hover::after{ width:100%; }
+  .nav-cta{
+    background:var(--ball-red); color:var(--paper) !important; padding:10px 20px; border-radius:2px;
+    font-weight:700 !important; font-size:13px !important; text-transform:uppercase; letter-spacing:0.06em;
+  }
+  .nav-cta::after{ display:none; }
+  .burger{ display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; z-index:110; }
+  .burger span{ width:26px; height:2px; background:var(--ink); display:block; transition:.3s; }
+
+  /* ================= HERO ================= */
+  .hero{
+    padding:150px 0 0;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(156,42,62,0.08), transparent 40%),
+      radial-gradient(circle at 85% 10%, rgba(223,165,63,0.14), transparent 45%),
+      var(--paper);
+    position:relative;
+  }
+  .hero .wrap{
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:50px; align-items:center;
+    padding-bottom:70px;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--pitch-green-deep); background:rgba(30,74,48,0.08); padding:7px 14px; border-radius:2px;
+    margin-bottom:22px; border:1px solid rgba(30,74,48,0.18);
+  }
+  .eyebrow .dot{ width:7px; height:7px; border-radius:50%; background:var(--ball-red); animation:pulse 1.6s infinite; }
+  @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:0.25;} }
+  .hero h1{
+    font-size:clamp(40px, 5.4vw, 68px);
+    color:var(--ink);
+  }
+  .hero h1 em{ font-style:normal; color:var(--pink-city); }
+  .hero p.lede{
+    margin-top:22px; font-size:18px; max-width:480px; color:#463731;
+  }
+  .hero-ctas{ margin-top:34px; display:flex; gap:16px; flex-wrap:wrap; }
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:15px 26px; font-weight:700; font-size:14px; text-transform:uppercase; letter-spacing:0.05em;
+    border-radius:2px; border:2px solid transparent; cursor:pointer; transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .btn-primary{ background:var(--ball-red); color:var(--paper); }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 10px 24px rgba(184,38,44,0.35); }
+  .btn-outline{ border-color:var(--ink); color:var(--ink); background:transparent; }
+  .btn-outline:hover{ background:var(--ink); color:var(--paper); }
+
+  /* ---- signature: stadium scoreboard card ---- */
+  .scoreboard{
+    background:var(--pitch-green-deep);
+    border-radius:6px;
+    padding:26px;
+    position:relative;
+    box-shadow:var(--shadow);
+    border:1px solid rgba(255,255,255,0.08);
+  }
+  .scoreboard::before{
+    content:'';
+    position:absolute; inset:8px;
+    border:1px dashed rgba(240,207,143,0.35);
+    border-radius:3px;
+    pointer-events:none;
+  }
+  .sb-head{
+    display:flex; justify-content:space-between; align-items:center;
+    padding-bottom:16px; margin-bottom:18px; border-bottom:1px solid rgba(255,255,255,0.14);
+  }
+  .sb-head span:first-child{ font-family:'JetBrains Mono',monospace; color:var(--gold-soft); font-size:12px; letter-spacing:0.12em; text-transform:uppercase; }
+  .sb-head span:last-child{ font-family:'JetBrains Mono',monospace; color:rgba(255,255,255,0.55); font-size:11px; }
+  .sb-grid{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .sb-stat{ text-align:left; }
+  .sb-stat .num{
+    font-family:'JetBrains Mono',monospace; font-weight:700; font-size:38px; color:var(--paper);
+    display:flex; align-items:baseline; gap:4px;
+  }
+  .sb-stat .num small{ font-size:16px; color:var(--gold-soft); }
+  .sb-stat .lbl{ font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:rgba(255,255,255,0.6); margin-top:4px; }
+  .sb-foot{
+    margin-top:20px; padding-top:16px; border-top:1px solid rgba(255,255,255,0.14);
+    display:flex; justify-content:space-between; align-items:center;
+    font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--gold-soft);
+  }
+  .sb-foot .live{ display:flex; align-items:center; gap:6px; color:#ff8a80; }
+  .sb-foot .live .d{ width:6px; height:6px; border-radius:50%; background:#ff5252; animation:pulse 1.2s infinite; }
+
+  /* ================= MARQUEE STRIP ================= */
+  .strip{
+    background:var(--ink); color:var(--stone); overflow:hidden; white-space:nowrap;
+    padding:13px 0; border-top:1px solid var(--pink-city); border-bottom:1px solid var(--pink-city);
+  }
+  .strip-track{ display:inline-block; animation:scroll-left 26s linear infinite; }
+  .strip-track span{ font-family:'JetBrains Mono',monospace; font-size:13px; letter-spacing:0.08em; margin:0 28px; text-transform:uppercase; }
+  .strip-track span::before{ content:'•'; color:var(--gold); margin-right:28px; }
+  @keyframes scroll-left{ from{ transform:translateX(0);} to{ transform:translateX(-50%);} }
+
+  /* ================= SECTION HEADERS ================= */
+  .sec-head{ max-width:640px; margin-bottom:52px; }
+  .sec-head .eyebrow{ background:rgba(184,38,44,0.08); color:var(--ball-red); border-color:rgba(184,38,44,0.2); }
+  .sec-head .eyebrow .dot{ background:var(--pitch-green); }
+  .sec-head h2{ font-size:clamp(30px,3.6vw,44px); margin-top:14px; }
+  .sec-head p{ margin-top:14px; font-size:16px; color:#5a4a42; }
+
+  section.dark .sec-head p{ color:rgba(251,245,232,0.72); }
+
+  /* ================= ABOUT ================= */
+  .about{ padding:90px 0; }
+  .about .wrap{ display:grid; grid-template-columns:0.9fr 1.1fr; gap:60px; align-items:start; }
+  .about-photo{
+    aspect-ratio:4/5; border-radius:4px; overflow:hidden; position:relative;
+    background:linear-gradient(160deg, var(--pink-city), var(--pink-city-deep));
+  }
+  .about-photo svg{ position:absolute; inset:0; width:100%; height:100%; }
+  .about-copy p{ font-size:16px; color:#463731; margin-bottom:16px; }
+  .coach-card{
+    margin-top:26px; display:flex; gap:16px; align-items:center;
+    padding:18px; background:var(--stone); border-radius:4px; border:1px solid var(--stone-deep);
+  }
+  .coach-avatar{
+    width:58px; height:58px; border-radius:50%; flex-shrink:0;
+    background:conic-gradient(from 40deg, var(--gold), var(--ball-red), var(--pitch-green), var(--gold));
+    display:flex; align-items:center; justify-content:center;
+  }
+  .coach-avatar span{ width:50px; height:50px; border-radius:50%; background:var(--paper); display:flex; align-items:center; justify-content:center; font-family:'Fraunces',serif; font-weight:700; color:var(--ink); }
+  .coach-card b{ font-family:'Fraunces',serif; font-size:16px; }
+  .coach-card small{ display:block; color:var(--pink-city); font-weight:600; font-size:12px; letter-spacing:0.04em; margin-top:2px; text-transform:uppercase; }
+
+  /* ================= PROGRAMS ================= */
+  .programs{ padding:90px 0; background:var(--stone); }
+  .prog-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:26px; }
+  .prog-card{
+    background:var(--paper); border-radius:4px; padding:32px 26px; position:relative;
+    border:1px solid var(--stone-deep); box-shadow:var(--shadow);
+    transition:transform .35s ease, box-shadow .35s ease;
+  }
+  .prog-card:hover{ transform:translateY(-8px); box-shadow:0 22px 44px rgba(33,23,18,0.2); }
+  .prog-age{
+    font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--paper);
+    background:var(--ink); display:inline-block; padding:5px 11px; border-radius:2px; margin-bottom:20px;
+  }
+  .prog-card:nth-child(1) .prog-age{ background:var(--pitch-green-deep); }
+  .prog-card:nth-child(2) .prog-age{ background:var(--pink-city); }
+  .prog-card:nth-child(3) .prog-age{ background:var(--ball-red); }
+  .prog-card h3{ font-size:23px; margin-bottom:10px; }
+  .prog-card p{ font-size:14.5px; color:#5a4a42; margin-bottom:18px; }
+  .prog-card ul{ list-style:none; }
+  .prog-card li{ font-size:14px; padding:7px 0; border-top:1px solid var(--line); display:flex; gap:8px; }
+  .prog-card li:first-child{ border-top:none; }
+  .prog-card li::before{ content:'▸'; color:var(--gold); font-weight:700; }
+  .prog-card .prog-days{ margin-top:18px; font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--pitch-green-deep); }
+
+  /* ================= FACILITIES ================= */
+  .facilities{ padding:90px 0; background:var(--pitch-green-deep); color:var(--paper); }
+  .fac-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+  .fac-card{
+    background:rgba(251,245,232,0.06); border:1px solid rgba(251,245,232,0.14); border-radius:4px;
+    padding:26px 20px; transition:background .3s ease;
+  }
+  .fac-card:hover{ background:rgba(251,245,232,0.12); }
+  .fac-icon{ width:40px; height:40px; margin-bottom:16px; }
+  .fac-card h4{ font-size:17px; margin-bottom:8px; color:var(--gold-soft); }
+  .fac-card p{ font-size:13.5px; color:rgba(251,245,232,0.72); }
+
+  /* ================= TESTIMONIALS ================= */
+  .testi{ padding:90px 0; }
+  .testi-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  .testi-card{
+    background:var(--paper); border-left:3px solid var(--gold); padding:26px; border-radius:2px;
+    box-shadow:var(--shadow);
+  }
+  .testi-card p{ font-size:15px; color:#463731; margin-bottom:18px; font-style:italic; }
+  .testi-who{ display:flex; align-items:center; gap:12px; }
+  .testi-avatar{ width:38px; height:38px; border-radius:50%; background:var(--pink-city); color:var(--paper); display:flex; align-items:center; justify-content:center; font-family:'Fraunces',serif; font-weight:700; font-size:14px; }
+  .testi-who b{ font-size:14px; display:block; }
+  .testi-who small{ font-size:12px; color:#8a7a70; }
+
+  /* ================= INQUIRY FORM ================= */
+  .inquiry{ padding:90px 0; background:var(--ink); color:var(--paper); position:relative; overflow:hidden; }
+  .inquiry::before{
+    content:''; position:absolute; top:-120px; right:-120px; width:340px; height:340px; border-radius:50%;
+    background:radial-gradient(circle, rgba(223,165,63,0.18), transparent 70%);
+  }
+  .inquiry .wrap{ display:grid; grid-template-columns:0.85fr 1.15fr; gap:60px; }
+  .inquiry-info h2{ font-size:clamp(28px,3.4vw,40px); color:var(--paper); }
+  .inquiry-info p{ margin-top:16px; color:rgba(251,245,232,0.68); font-size:15.5px; }
+  .info-row{ display:flex; gap:14px; margin-top:26px; align-items:flex-start; }
+  .info-row .ic{ width:20px; height:20px; flex-shrink:0; margin-top:2px; color:var(--gold-soft); }
+  .info-row b{ display:block; font-size:14px; }
+  .info-row span{ font-size:13.5px; color:rgba(251,245,232,0.6); }
+
+  form.inquiry-form{
+    background:var(--paper); color:var(--ink); border-radius:6px; padding:34px; box-shadow:0 24px 60px rgba(0,0,0,0.35);
+  }
+  .form-row{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .field{ margin-bottom:18px; }
+  .field label{ display:block; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:7px; color:var(--pitch-green-deep); }
+  .field input, .field select, .field textarea{
+    width:100%; padding:12px 14px; border:1.5px solid var(--stone-deep); border-radius:3px;
+    font-family:'Space Grotesk',sans-serif; font-size:14.5px; background:var(--stone); color:var(--ink);
+    transition:border-color .2s ease, background .2s ease;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{
+    outline:none; border-color:var(--ball-red); background:var(--paper);
+  }
+  .field textarea{ resize:vertical; min-height:80px; }
+  .field small.err{ display:none; color:var(--ball-red); font-size:12px; margin-top:5px; font-weight:600; }
+  .field.invalid input, .field.invalid select{ border-color:var(--ball-red); }
+  .field.invalid small.err{ display:block; }
+  .submit-btn{
+    width:100%; background:var(--ball-red); color:var(--paper); border:none; padding:16px; border-radius:3px;
+    font-weight:700; font-size:14px; text-transform:uppercase; letter-spacing:0.06em; cursor:pointer;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .submit-btn:hover{ transform:translateY(-2px); box-shadow:0 10px 24px rgba(184,38,44,0.35); }
+  .form-success{
+    display:none; text-align:center; padding:30px 10px;
+  }
+  .form-success.show{ display:block; }
+  .form-success .tick{
+    width:56px; height:56px; border-radius:50%; background:var(--pitch-green-deep); color:var(--paper);
+    display:flex; align-items:center; justify-content:center; margin:0 auto 16px; font-size:26px;
+  }
+  .form-success h3{ font-family:'Fraunces',serif; font-size:22px; margin-bottom:8px; }
+  .form-success p{ font-size:14px; color:#5a4a42; }
+
+  /* ================= FOOTER ================= */
+  footer{ background:var(--pink-city-deep); color:var(--stone); padding:56px 0 26px; }
+  .foot-grid{ display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:40px; margin-bottom:40px; }
+  .foot-brand{ display:flex; align-items:center; gap:12px; margin-bottom:14px; }
+  .foot-brand b{ font-family:'Fraunces',serif; font-size:19px; }
+  footer p{ font-size:14px; color:rgba(251,245,232,0.7); max-width:320px; }
+  footer h5{ font-size:12px; text-transform:uppercase; letter-spacing:0.1em; color:var(--gold-soft); margin-bottom:14px; }
+  footer ul{ list-style:none; }
+  footer li{ margin-bottom:10px; font-size:14px; color:rgba(251,245,232,0.8); }
+  .foot-bottom{
+    border-top:1px solid rgba(251,245,232,0.18); padding-top:22px; display:flex; justify-content:space-between;
+    font-size:12.5px; color:rgba(251,245,232,0.55); flex-wrap:wrap; gap:10px;
+  }
+
+  /* ================= RESPONSIVE ================= */
+  @media (max-width: 920px){
+    nav.links{ position:fixed; top:0; right:0; height:100vh; width:min(78vw,320px); background:var(--paper);
+      flex-direction:column; justify-content:center; gap:30px; transform:translateX(100%); transition:transform .35s ease;
+      box-shadow:-10px 0 30px rgba(0,0,0,0.15); }
+    nav.links.open{ transform:translateX(0); }
+    .burger{ display:flex; }
+    .hero .wrap{ grid-template-columns:1fr; }
+    .about .wrap{ grid-template-columns:1fr; }
+    .about-photo{ aspect-ratio:16/9; }
+    .prog-grid{ grid-template-columns:1fr; }
+    .fac-grid{ grid-template-columns:1fr 1fr; }
+    .testi-grid{ grid-template-columns:1fr; }
+    .inquiry .wrap{ grid-template-columns:1fr; }
+    .form-row{ grid-template-columns:1fr; }
+    .foot-grid{ grid-template-columns:1fr; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+    .reveal{ opacity:1; transform:none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand">
+      <div class="brand-mark"><span>LCA</span></div>
+      <div class="brand-text">
+        <b>Lucky Cricket Academy</b>
+        <small>Jaipur · Est. 2012</small>
+      </div>
+    </div>
+    <nav class="links" id="navLinks">
+      <a href="#about" onclick="closeNav()">About</a>
+      <a href="#programs" onclick="closeNav()">Programs</a>
+      <a href="#facilities" onclick="closeNav()">Facilities</a>
+      <a href="#testimonials" onclick="closeNav()">Parents Say</a>
+      <a href="#inquiry" class="nav-cta" onclick="closeNav()">Enquire Now</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Toggle menu" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="reveal in">
+      <div class="eyebrow"><span class="dot"></span> Admissions open — Batches starting soon</div>
+      <h1>Where Jaipur's <em>next great</em> cricketers learn to play the game right.</h1>
+      <p class="lede">Turf nets, certified coaches and a proper pathway from your child's first forward-defence to their first century. Lucky Cricket Academy has trained Jaipur's kids for over a decade.</p>
+      <div class="hero-ctas">
+        <a href="#inquiry" class="btn btn-primary">Book a free trial session</a>
+        <a href="#programs" class="btn btn-outline">See age-group programs</a>
+      </div>
+    </div>
+
+    <div class="reveal in">
+      <div class="scoreboard">
+        <div class="sb-head">
+          <span>LCA · Academy Scoreboard</span>
+          <span>Jaipur, Rajasthan</span>
+        </div>
+        <div class="sb-grid">
+          <div class="sb-stat"><div class="num" data-count="850"><span>0</span><small>+</small></div><div class="lbl">Students Trained</div></div>
+          <div class="sb-stat"><div class="num" data-count="12"><span>0</span></div><div class="lbl">Years Coaching</div></div>
+          <div class="sb-stat"><div class="num" data-count="34"><span>0</span></div><div class="lbl">District &amp; State Players</div></div>
+          <div class="sb-stat"><div class="num" data-count="6"><span>0</span></div><div class="lbl">Turf Practice Nets</div></div>
+        </div>
+        <div class="sb-foot">
+          <span class="live"><span class="d"></span> Batches running today</span>
+          <span>Est. 2012</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="arch-divider">
+    <svg viewBox="0 0 1200 34" preserveAspectRatio="none">
+      <path d="M0,0 H1200 V14 C1170,14 1170,34 1140,34 C1110,34 1110,14 1080,14 C1050,14 1050,34 1020,34 C990,34 990,14 960,14 C930,14 930,34 900,34 C870,34 870,14 840,14 C810,14 810,34 780,34 C750,34 750,14 720,14 C690,14 690,34 660,34 C630,34 630,14 600,14 C570,14 570,34 540,34 C510,34 510,14 480,14 C450,14 450,34 420,34 C390,34 390,14 360,14 C330,14 330,34 300,34 C270,34 270,14 240,14 C210,14 210,34 180,34 C150,34 150,14 120,14 C90,14 90,34 60,34 C30,34 30,14 0,14 Z" fill="var(--paper)"/>
+    </svg>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="strip-track">
+    <span>Turf Practice Nets</span><span>BCCI-Format Coaching</span><span>Ages 5–16</span><span>Bowling Machine Lab</span><span>Summer &amp; Winter Camps</span><span>Match-Ready Fielding Drills</span><span>Fitness &amp; Conditioning</span>
+    <span>Turf Practice Nets</span><span>BCCI-Format Coaching</span><span>Ages 5–16</span><span>Bowling Machine Lab</span><span>Summer &amp; Winter Camps</span><span>Match-Ready Fielding Drills</span><span>Fitness &amp; Conditioning</span>
+  </div>
+</div>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about-photo reveal">
+      <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#9c2a3e"/>
+            <stop offset="100%" stop-color="#6f1c2c"/>
+          </linearGradient>
+        </defs>
+        <rect width="400" height="500" fill="url(#g1)"/>
+        <circle cx="200" cy="205" r="120" fill="none" stroke="#f0cf8f" stroke-width="2" opacity="0.5"/>
+        <circle cx="200" cy="205" r="90" fill="none" stroke="#f0cf8f" stroke-width="1.5" opacity="0.4" stroke-dasharray="6 6"/>
+        <g transform="translate(200,205)">
+          <rect x="-4" y="-70" width="8" height="140" rx="4" fill="#f2e6cf"/>
+          <ellipse cx="0" cy="72" rx="30" ry="8" fill="#123320" opacity="0.55"/>
+        </g>
+        <circle cx="270" cy="120" r="14" fill="#dfa53f"/>
+        <g stroke="#f2e6cf" stroke-width="20" fill="none" stroke-linecap="round">
+          <path d="M40,460 Q200,410 360,460" opacity="0.18"/>
+        </g>
+      </svg>
+    </div>
+    <div class="about-copy reveal">
+      <div class="eyebrow"><span class="dot"></span> Our Story</div>
+      <h2>Twelve years of coaching cricket the proper way</h2>
+      <p>Lucky Cricket Academy started in 2012 with two coaches, one net and a handful of children practising on a rented ground near Malviya Nagar. Today the academy runs six turf nets, a full fitness zone and a coaching pathway that has sent players through to district and state selection trials.</p>
+      <p>We believe young cricketers learn best through repetition, honest feedback and genuine enjoyment of the game — not shortcuts. Every batch is capped in size so every child gets real time facing the coach, not just standing in a queue.</p>
+      <div class="coach-card">
+        <div class="coach-avatar"><span>RS</span></div>
+        <div>
+          <b>Coach Rajeev Sharma</b>
+          <small>Head Coach &amp; Academy Founder</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="programs" id="programs">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow"><span class="dot"></span> Coaching Batches</div>
+      <h2>A program for every age, from first bat to first century</h2>
+      <p>Children progress through three coaching stages as their game develops. Each batch trains on turf nets under a dedicated age-group coach.</p>
+    </div>
+    <div class="prog-grid">
+      <div class="prog-card reveal">
+        <span class="prog-age mono">AGE 5–8</span>
+        <h3>Little Champs</h3>
+        <p>Fun-first sessions that build hand-eye coordination, balance and a genuine love for the game before any technical coaching begins.</p>
+        <ul>
+          <li>Basic bat-ball coordination games</li>
+          <li>Underarm throwing &amp; simple catching</li>
+          <li>Introduction to grip and stance</li>
+        </ul>
+        <div class="prog-days">MON · WED · SAT — 4:00–5:00 PM</div>
+      </div>
+      <div class="prog-card reveal">
+        <span class="prog-age mono">AGE 9–12</span>
+        <h3>Junior Strikers</h3>
+        <p>Structured coaching in batting, bowling and fielding fundamentals, with friendly inter-batch matches every month.</p>
+        <ul>
+          <li>Batting technique &amp; shot selection</li>
+          <li>Pace and spin bowling basics</li>
+          <li>Fielding drills &amp; monthly matches</li>
+        </ul>
+        <div class="prog-days">MON–SAT — 5:00–6:30 PM</div>
+      </div>
+      <div class="prog-card reveal">
+        <span class="prog-age mono">AGE 13–16</span>
+        <h3>Rising Stars</h3>
+        <p>Serious, match-focused training for children aiming at school, district and state-level selection trials.</p>
+        <ul>
+          <li>Match strategy &amp; situational batting</li>
+          <li>Video analysis of technique</li>
+          <li>Strength &amp; fitness conditioning</li>
+        </ul>
+        <div class="prog-days">TUE–SUN — 6:00–8:00 AM</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="facilities dark" id="facilities">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow"><span class="dot"></span> Our Ground</div>
+      <h2 style="color:var(--paper)">Built for proper practice, not just play</h2>
+      <p>Everything a young cricketer needs to train seriously, under one roof in Jaipur.</p>
+    </div>
+    <div class="fac-grid">
+      <div class="fac-card reveal">
+        <svg class="fac-icon" viewBox="0 0 40 40" fill="none"><rect x="4" y="16" width="32" height="6" rx="1" stroke="#dfa53f" stroke-width="2"/><path d="M20 16V6M20 6l-5 4M20 6l5 4" stroke="#dfa53f" stroke-width="2" stroke-linecap="round"/></svg>
+        <h4>6 Turf Practice Nets</h4>
+        <p>Full-length turf nets maintained to match-pitch standard for every batting session.</p>
+      </div>
+      <div class="fac-card reveal">
+        <svg class="fac-icon" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="14" stroke="#dfa53f" stroke-width="2"/><circle cx="20" cy="20" r="3" fill="#dfa53f"/></svg>
+        <h4>Bowling Machine Lab</h4>
+        <p>Pace and spin simulation to sharpen reaction time and shot timing under match conditions.</p>
+      </div>
+      <div class="fac-card reveal">
+        <svg class="fac-icon" viewBox="0 0 40 40" fill="none"><rect x="8" y="8" width="24" height="24" rx="4" stroke="#dfa53f" stroke-width="2"/><path d="M14 20h12M20 14v12" stroke="#dfa53f" stroke-width="2" stroke-linecap="round"/></svg>
+        <h4>Fitness &amp; Conditioning</h4>
+        <p>Age-appropriate strength, agility and injury-prevention training led by a sports physio.</p>
+      </div>
+      <div class="fac-card reveal">
+        <svg class="fac-icon" viewBox="0 0 40 40" fill="none"><path d="M6 30L34 30" stroke="#dfa53f" stroke-width="2"/><path d="M10 30V16l10-8 10 8v14" stroke="#dfa53f" stroke-width="2" stroke-linejoin="round"/></svg>
+        <h4>Indoor Coaching Hall</h4>
+        <p>Covered practice space for video analysis, theory sessions and monsoon-proof training.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testi" id="testimonials">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow"><span class="dot"></span> Parents Say</div>
+      <h2>Trusted by cricket-loving families across Jaipur</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <p>"My son joined the Little Champs batch nervous and shy. A year on he's the first one on the ground every evening, asking to stay for extra fielding drills."</p>
+        <div class="testi-who">
+          <div class="testi-avatar">AM</div>
+          <div><b>Anita Mathur</b><small>Parent, Vaishali Nagar</small></div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <p>"The coaches actually track progress. We get a real conversation about technique every month, not just a fee reminder. That's rare in Jaipur academies."</p>
+        <div class="testi-who">
+          <div class="testi-avatar">VS</div>
+          <div><b>Vikram Singh</b><small>Parent, Malviya Nagar</small></div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <p>"Our daughter went from Junior Strikers straight into her school's district trials. The match-strategy sessions in Rising Stars made the difference."</p>
+        <div class="testi-who">
+          <div class="testi-avatar">PK</div>
+          <div><b>Priya Kothari</b><small>Parent, C-Scheme</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="inquiry" id="inquiry">
+  <div class="wrap">
+    <div class="inquiry-info reveal">
+      <div class="eyebrow" style="background:rgba(223,165,63,0.12); color:var(--gold-soft); border-color:rgba(223,165,63,0.3);"><span class="dot" style="background:var(--gold);"></span> Admissions</div>
+      <h2>Send us an enquiry, we'll call you back within a day</h2>
+      <p>Tell us a little about your child and we'll match them to the right batch, and set up a free trial net session at our Jaipur ground.</p>
+
+      <div class="info-row">
+        <svg class="ic" viewBox="0 0 24 24" fill="none"><path d="M20 10c0 5.5-8 12-8 12s-8-6.5-8-12a8 8 0 1 1 16 0Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.6" stroke="currentColor" stroke-width="1.8"/></svg>
+        <div><b>Ground Location</b><span>Lucky Cricket Academy, Malviya Nagar, Jaipur, Rajasthan</span></div>
+      </div>
+      <div class="info-row">
+        <svg class="ic" viewBox="0 0 24 24" fill="none"><path d="M4 6l8 6 8-6M4 6h16v12H4V6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <div><b>Email</b><span>admissions@luckycricketacademy.in</span></div>
+      </div>
+      <div class="info-row">
+        <svg class="ic" viewBox="0 0 24 24" fill="none"><path d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 5 5L15 12l5 2v3a2 2 0 0 1-2 2C10.5 19 5 13.5 5 6a2 2 0 0 1 1-3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <div><b>Phone</b><span>+91 98765 43210 (10 AM – 7 PM)</span></div>
+      </div>
+    </div>
+
+    <form class="inquiry-form reveal" id="inquiryForm" novalidate>
+      <div id="formFields">
+        <div class="form-row">
+          <div class="field" id="f-parent">
+            <label for="parentName">Parent / Guardian Name</label>
+            <input type="text" id="parentName" placeholder="e.g. Vikram Singh">
+            <small class="err">Please enter the parent's name.</small>
+          </div>
+          <div class="field" id="f-child">
+            <label for="childName">Child's Name</label>
+            <input type="text" id="childName" placeholder="e.g. Arjun Singh">
+            <small class="err">Please enter the child's name.</small>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field" id="f-age">
+            <label for="childAge">Child's Age</label>
+            <input type="number" id="childAge" min="4" max="18" placeholder="e.g. 9">
+            <small class="err">Enter an age between 4 and 18.</small>
+          </div>
+          <div class="field" id="f-batch">
+            <label for="batch">Preferred Batch</label>
+            <select id="batch">
+              <option value="">Select a batch</option>
+              <option>Little Champs (Age 5–8)</option>
+              <option>Junior Strikers (Age 9–12)</option>
+              <option>Rising Stars (Age 13–16)</option>
+              <option>Not sure — please advise</option>
+            </select>
+            <small class="err">Please select a preferred batch.</small>
+          </div>
+        </div>
+        <div class="field" id="f-phone">
+          <label for="phone">Contact Number</label>
+          <input type="tel" id="phone" placeholder="10-digit mobile number">
+          <small class="err">Enter a valid 10-digit mobile number.</small>
+        </div>
+        <div class="field" id="f-message">
+          <label for="message">Message (optional)</label>
+          <textarea id="message" placeholder="Any playing experience, questions, or preferred timing?"></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Submit Enquiry</button>
+      </div>
+
+      <div class="form-success" id="formSuccess">
+        <div class="tick">✓</div>
+        <h3>Enquiry received!</h3>
+        <p>Thank you — our admissions team will call you within 24 hours to confirm a free trial session at the ground.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <div class="brand-mark"><span>LCA</span></div>
+          <b>Lucky Cricket Academy</b>
+        </div>
+        <p>Professional cricket coaching for children in Jaipur, since 2012. Turf nets, certified coaches, a real pathway into the game.</p>
+      </div>
+      <div>
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="#about">About the Academy</a></li>
+          <li><a href="#programs">Coaching Batches</a></li>
+          <li><a href="#facilities">Our Ground</a></li>
+          <li><a href="#inquiry">Admissions Enquiry</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <ul>
+          <li>Malviya Nagar, Jaipur, Rajasthan</li>
+          <li>+91 98765 43210</li>
+          <li>admissions@luckycricketacademy.in</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Lucky Cricket Academy, Jaipur. All rights reserved.</span>
+      <span>Built for young cricketers &amp; the parents who drive them to practice.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile nav
+  const burger = document.getElementById('burger');
+  const navLinks = document.getElementById('navLinks');
+  function toggleNav(){ navLinks.classList.toggle('open'); }
+  function closeNav(){ navLinks.classList.remove('open'); }
+  burger.addEventListener('click', toggleNav);
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){ entry.target.classList.add('in'); io.unobserve(entry.target); }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el=> io.observe(el));
+
+  // Scoreboard count-up
+  const nums = document.querySelectorAll('.sb-stat .num');
+  let counted = false;
+  const sbObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting && !counted){
+        counted = true;
+        nums.forEach(numEl=>{
+          const target = parseInt(numEl.getAttribute('data-count'), 10);
+          const span = numEl.querySelector('span');
+          let current = 0;
+          const step = Math.max(1, Math.round(target/40));
+          const timer = setInterval(()=>{
+            current += step;
+            if(current >= target){ current = target; clearInterval(timer); }
+            span.textContent = current;
+          }, 30);
+        });
+      }
+    });
+  }, { threshold: 0.4 });
+  const sbEl = document.querySelector('.scoreboard');
+  if(sbEl) sbObserver.observe(sbEl);
+
+  // Inquiry form validation
+  const form = document.getElementById('inquiryForm');
+  const fields = document.getElementById('formFields');
+  const success = document.getElementById('formSuccess');
+
+  function setError(id, invalid){
+    const el = document.getElementById(id);
+    el.classList.toggle('invalid', invalid);
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    let valid = true;
+
+    const parentName = document.getElementById('parentName').value.trim();
+    const childName = document.getElementById('childName').value.trim();
+    const childAge = document.getElementById('childAge').value;
+    const batch = document.getElementById('batch').value;
+    const phone = document.getElementById('phone').value.trim();
+
+    if(parentName.length < 2){ setError('f-parent', true); valid = false; } else setError('f-parent', false);
+    if(childName.length < 2){ setError('f-child', true); valid = false; } else setError('f-child', false);
+    if(!childAge || childAge < 4 || childAge > 18){ setError('f-age', true); valid = false; } else setError('f-age', false);
+    if(!batch){ setError('f-batch', true); valid = false; } else setError('f-batch', false);
+    if(!/^[6-9]\d{9}$/.test(phone)){ setError('f-phone', true); valid = false; } else setError('f-phone', false);
+
+    if(valid){
+      fields.style.display = 'none';
+      success.classList.add('show');
+    }
+  });
+</script>
+
+</body>
+</html>
